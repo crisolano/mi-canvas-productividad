@@ -11,7 +11,7 @@ const STATUS_META = {
   pending: { label: "Pendiente", className: "is-pending" },
 };
 
-export default function HistoryView({ days, onSelectDay }) {
+export default function HistoryView({ days, onSelectDay, title = "Historial" }) {
   const entries = useMemo(() => {
     return Object.values(days)
       .filter((record) => !isDayEmpty(record))
@@ -21,7 +21,7 @@ export default function HistoryView({ days, onSelectDay }) {
   if (entries.length === 0) {
     return (
       <section className="history-view">
-        <h1 className="history-view__title">Historial</h1>
+        <h1 className="history-view__title">{title}</h1>
         <div className="history-empty card">
           <p>Todavía no tienes registros. Comienza en el calendario seleccionando un día.</p>
         </div>
@@ -31,7 +31,7 @@ export default function HistoryView({ days, onSelectDay }) {
 
   return (
     <section className="history-view">
-      <h1 className="history-view__title">Historial</h1>
+      <h1 className="history-view__title">{title}</h1>
       <ul className="history-list">
         {entries.map((record) => {
           const status = getDayStatus(record);

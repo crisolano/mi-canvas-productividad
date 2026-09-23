@@ -102,8 +102,7 @@ export default function PublicProgressPage() {
         <PublicTimeline days={days} />
 
         <section className="public-section card">
-          <h2 className="public-section__title">Historial de avances</h2>
-          <HistoryView days={days} onSelectDay={setSelectedDate} />
+          <HistoryView days={days} onSelectDay={setSelectedDate} title="Historial de avances" />
         </section>
 
         <PublicCanvas canvas={canvas} />
