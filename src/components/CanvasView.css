@@ -1,0 +1,47 @@
+.canvas-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.canvas-view__intro h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.canvas-view__intro p {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.canvas-view__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.canvas-block {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.canvas-block__title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.canvas-block__textarea {
+  flex: 1;
+}
+
+.canvas-view__actions {
+  display: flex;
+  justify-content: flex-end;
+}

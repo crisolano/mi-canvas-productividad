@@ -1,0 +1,80 @@
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-list__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 4px 8px 8px;
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.task-list__item:hover {
+  background: var(--surface-hover);
+}
+
+.task-list__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.task-list__checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.task-list__checkbox span {
+  overflow-wrap: anywhere;
+}
+
+.task-list__checkbox span.is-done {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.task-list__remove {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.task-list__remove:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.task-list__add {
+  display: flex;
+  gap: 8px;
+}
+
+.task-list__add .input {
+  flex: 1;
+}

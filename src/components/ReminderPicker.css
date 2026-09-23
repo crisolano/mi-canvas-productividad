@@ -1,0 +1,59 @@
+.reminder-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reminder-picker__input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0 10px;
+  background: var(--surface);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.reminder-picker__input:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.reminder-picker__input .icon-sm {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.reminder-picker__input .input {
+  border: none;
+  padding: 10px 0;
+}
+.reminder-picker__input .input:focus {
+  box-shadow: none;
+}
+
+.reminder-picker__clear {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.reminder-picker__clear:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.reminder-picker__preview {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+.reminder-picker__preview strong {
+  color: var(--primary);
+}

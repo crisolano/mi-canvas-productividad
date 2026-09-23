@@ -1,0 +1,125 @@
+.evidence-uploader {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.evidence-uploader__dropzone {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--surface-hover);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.evidence-uploader__dropzone:hover,
+.evidence-uploader__dropzone.is-dragging {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+.evidence-uploader__dropzone .icon {
+  color: var(--primary);
+  width: 26px;
+  height: 26px;
+}
+
+.evidence-uploader__dropzone p {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.evidence-uploader__hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.evidence-uploader__uploading {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.evidence-uploader__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.evidence-thumb {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.evidence-thumb__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: none;
+  padding: 0;
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+
+.evidence-thumb__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-fast);
+}
+.evidence-thumb__image:hover img {
+  transform: scale(1.04);
+}
+
+.evidence-thumb__meta {
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.evidence-thumb__name {
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.evidence-thumb__actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.evidence-thumb__btn {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.evidence-thumb__btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+.evidence-thumb__btn--danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

@@ -1,0 +1,40 @@
+.priority-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.priority-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.priority-chip:hover {
+  border-color: var(--border-strong);
+}
+
+.priority-chip--alta.is-selected {
+  background: var(--priority-high-soft);
+  border-color: var(--priority-high);
+  color: var(--priority-high);
+}
+.priority-chip--media.is-selected {
+  background: var(--priority-medium-soft);
+  border-color: var(--priority-medium);
+  color: var(--priority-medium);
+}
+.priority-chip--baja.is-selected {
+  background: var(--priority-low-soft);
+  border-color: var(--priority-low);
+  color: var(--priority-low);
+}
