@@ -1,45 +1,36 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import * as db from "../lib/db";
+import { useEffect, useMemo, useState } from "react";
+import { useApp } from "../context/AppContext";
+import * as api from "../lib/api";
 import { formatFullDate } from "../lib/dateUtils";
 import { capitalize } from "../lib/textUtils";
 import ImageViewer from "./ImageViewer";
 import "./EvidenceGallery.css";
 
 export default function EvidenceGallery() {
+  const { ownerId } = useApp();
   const [evidences, setEvidences] = useState([]);
   const [loading, setLoading] = useState(true);
   const [viewer, setViewer] = useState(null);
-  const urlsRef = useRef(new Map());
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    db.getAllEvidences().then((records) => {
-      if (cancelled) return;
-      urlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-      urlsRef.current = new Map();
-      const withUrls = records
-        .slice()
-        .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-        .map((record) => {
-          const url = URL.createObjectURL(record.blob);
-          urlsRef.current.set(record.id, url);
-          return { ...record, url };
-        });
-      setEvidences(withUrls);
-      setLoading(false);
+    api.listAllEvidence(ownerId).then((records) => {
+      if (!cancelled) {
+        setEvidences(records);
+        setLoading(false);
+      }
     });
     return () => {
       cancelled = true;
-      urlsRef.current.forEach((url) => URL.revokeObjectURL(url));
     };
-  }, []);
+  }, [ownerId]);
 
   const groups = useMemo(() => {
     const map = new Map();
     evidences.forEach((item) => {
-      if (!map.has(item.date)) map.set(item.date, []);
-      map.get(item.date).push(item);
+      if (!map.has(item.day_date)) map.set(item.day_date, []);
+      map.get(item.day_date).push(item);
     });
     return Array.from(map.entries()).sort(([a], [b]) => (a < b ? 1 : -1));
   }, [evidences]);

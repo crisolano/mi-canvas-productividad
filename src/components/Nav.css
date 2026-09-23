@@ -75,6 +75,17 @@
   color: var(--primary);
 }
 
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.topbar__share {
+  white-space: nowrap;
+}
+
 .topbar__settings {
   width: 36px;
   height: 36px;
@@ -102,6 +113,10 @@
     display: none;
   }
   .topbar__nav {
+    display: none;
+  }
+
+  .topbar__share {
     display: none;
   }
 

@@ -1,40 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import * as db from "../lib/db";
-import { generateId } from "../lib/id";
+import * as api from "../lib/api";
 import { useToast } from "../context/ToastContext";
 import { EyeIcon, TrashIcon, UploadIcon } from "./icons";
 import "./EvidenceUploader.css";
 
-export default function EvidenceUploader({ dateKey, evidenceIds, onChange, onView }) {
+export default function EvidenceUploader({ ownerId, dateKey, evidenceIds, onChange, onView }) {
   const { showToast } = useToast();
   const [items, setItems] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const inputRef = useRef(null);
-  const urlsRef = useRef(new Map());
 
   const loadItems = useCallback(async () => {
-    const records = await db.getEvidencesByIds(evidenceIds || []);
-    const ordered = (evidenceIds || [])
-      .map((id) => records.find((r) => r.id === id))
-      .filter(Boolean);
-
-    urlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-    urlsRef.current = new Map();
-
-    const withUrls = ordered.map((record) => {
-      const url = URL.createObjectURL(record.blob);
-      urlsRef.current.set(record.id, url);
-      return { ...record, url };
-    });
-    setItems(withUrls);
-  }, [evidenceIds]);
+    const records = await api.listEvidenceForDate(ownerId, dateKey);
+    setItems(records);
+  }, [ownerId, dateKey]);
 
   useEffect(() => {
     loadItems();
-    return () => {
-      urlsRef.current.forEach((url) => URL.revokeObjectURL(url));
-    };
   }, [loadItems]);
 
   async function handleFiles(fileList) {
@@ -44,27 +27,32 @@ export default function EvidenceUploader({ dateKey, evidenceIds, onChange, onVie
     setIsUploading(true);
     const newIds = [];
     for (const file of files) {
-      if (!db.ACCEPTED_TYPES.includes(file.type)) {
+      if (!api.ACCEPTED_TYPES.includes(file.type)) {
         showToast(`"${file.name}" no es un formato permitido (JPG, PNG, WEBP).`, "error");
         continue;
       }
       try {
-        const id = generateId();
-        await db.addEvidence({ id, date: dateKey, name: file.name, file });
+        const id = await api.uploadEvidence({ ownerId, dateKey, file });
         newIds.push(id);
       } catch (err) {
         showToast(err.message || `No se pudo cargar "${file.name}".`, "error");
       }
     }
-    setIsUploading(false);
     if (newIds.length > 0) {
+      await loadItems();
       onChange([...(evidenceIds || []), ...newIds]);
     }
+    setIsUploading(false);
   }
 
-  async function handleDelete(id) {
-    await db.deleteEvidence(id);
-    onChange((evidenceIds || []).filter((existing) => existing !== id));
+  async function handleDelete(item) {
+    try {
+      await api.deleteEvidence(item.id, item.storage_path);
+      await loadItems();
+      onChange((evidenceIds || []).filter((existing) => existing !== item.id));
+    } catch (err) {
+      showToast(err.message || "No se pudo eliminar la evidencia.", "error");
+    }
   }
 
   function handleDrop(e) {
@@ -142,7 +130,7 @@ export default function EvidenceUploader({ dateKey, evidenceIds, onChange, onVie
                   <button
                     type="button"
                     className="evidence-thumb__btn evidence-thumb__btn--danger"
-                    onClick={() => handleDelete(item.id)}
+                    onClick={() => handleDelete(item)}
                     aria-label={`Eliminar ${item.name}`}
                   >
                     <TrashIcon className="icon-sm" />

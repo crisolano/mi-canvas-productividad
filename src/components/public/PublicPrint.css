@@ -1,0 +1,73 @@
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  /* Modals are meant for interactive browsing, not for the printed report. */
+  .modal-overlay,
+  .lightbox {
+    display: none !important;
+  }
+
+  .public-page__no-print,
+  .bottombar,
+  .topbar {
+    display: none !important;
+  }
+
+  .public-page {
+    background: #fff;
+  }
+
+  .public-page__main {
+    max-width: 100%;
+    padding: 0;
+    gap: 16px;
+  }
+
+  .card,
+  .public-section,
+  .public-header,
+  .goal-progress,
+  .canvas-block {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .public-header {
+    break-after: avoid;
+  }
+
+  .calendar {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cal-day {
+    border: 1px solid #e5e7eb !important;
+  }
+
+  .history-item,
+  .public-timeline__item {
+    break-inside: avoid;
+  }
+
+  .evidence-thumb {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .public-footer {
+    break-before: avoid;
+  }
+}

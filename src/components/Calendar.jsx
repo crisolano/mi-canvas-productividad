@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { useApp } from "../context/AppContext";
 import {
   WEEKDAY_LABELS,
   addMonths,
@@ -12,8 +11,7 @@ import CalendarDay from "./CalendarDay";
 import { ChevronLeftIcon, ChevronRightIcon } from "./icons";
 import "./Calendar.css";
 
-export default function Calendar({ onSelectDay }) {
-  const { days } = useApp();
+export default function Calendar({ days, onSelectDay }) {
   const [cursor, setCursor] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);

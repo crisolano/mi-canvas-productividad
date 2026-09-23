@@ -1,4 +1,3 @@
-import { useApp } from "../context/AppContext";
 import { daysUntil, fromDateKey, todayKey } from "../lib/dateUtils";
 import { TargetIcon } from "./icons";
 import "./GoalProgress.css";
@@ -13,8 +12,7 @@ function shortLabel(dateKey) {
   return `${day} ${month}`;
 }
 
-export default function GoalProgress() {
-  const { profile } = useApp();
+export default function GoalProgress({ profile }) {
   const targetKey = profile.targetDate;
   const startKey = profile.trackingStart || todayKey();
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useApp } from "../context/AppContext";
+import { useToast } from "../context/ToastContext";
 import { TARGET_DATE, formatFullDate, todayKey } from "../lib/dateUtils";
 import { capitalize } from "../lib/textUtils";
 import { SparkleIcon } from "./icons";
@@ -7,19 +8,26 @@ import "./Onboarding.css";
 
 export default function Onboarding({ onComplete }) {
   const { updateProfile } = useApp();
+  const { showToast } = useToast();
   const [name, setName] = useState("");
   const [commitment, setCommitment] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    updateProfile({
-      name: name.trim(),
-      commitment: commitment.trim(),
-      targetDate: TARGET_DATE,
-      trackingStart: todayKey(),
-      onboarded: true,
-    });
-    onComplete();
+    setBusy(true);
+    try {
+      await updateProfile({
+        name: name.trim(),
+        commitment: commitment.trim(),
+        targetDate: TARGET_DATE,
+        trackingStart: todayKey(),
+      });
+      onComplete();
+    } catch (err) {
+      showToast(err.message || "No se pudo guardar tu perfil.", "error");
+      setBusy(false);
+    }
   }
 
   return (
@@ -64,8 +72,8 @@ export default function Onboarding({ onComplete }) {
             <strong>{capitalize(formatFullDate(TARGET_DATE))}</strong>
           </div>
 
-          <button type="submit" className="btn btn-primary onboarding__submit">
-            Comenzar
+          <button type="submit" className="btn btn-primary onboarding__submit" disabled={busy}>
+            {busy ? "Guardando…" : "Comenzar"}
           </button>
         </form>
       </div>

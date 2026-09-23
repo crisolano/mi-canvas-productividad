@@ -49,9 +49,13 @@ export default function CanvasView() {
     setDraft(canvas);
   }, [canvas]);
 
-  function handleSave() {
-    updateCanvas(draft);
-    showToast("Canvas guardado correctamente");
+  async function handleSave() {
+    try {
+      await updateCanvas(draft);
+      showToast("Canvas guardado correctamente");
+    } catch (err) {
+      showToast(err.message || "No se pudo guardar el Canvas.", "error");
+    }
   }
 
   return (

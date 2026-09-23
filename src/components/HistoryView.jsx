@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { useApp } from "../context/AppContext";
 import { formatFullDate } from "../lib/dateUtils";
 import { getDayStatus, getTaskProgress, isDayEmpty } from "../lib/stats";
 import { capitalize } from "../lib/textUtils";
@@ -12,9 +11,7 @@ const STATUS_META = {
   pending: { label: "Pendiente", className: "is-pending" },
 };
 
-export default function HistoryView({ onSelectDay }) {
-  const { days } = useApp();
-
+export default function HistoryView({ days, onSelectDay }) {
   const entries = useMemo(() => {
     return Object.values(days)
       .filter((record) => !isDayEmpty(record))

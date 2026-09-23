@@ -15,11 +15,12 @@ import TaskList from "./TaskList";
 import "./DayModal.css";
 
 export default function DayModal({ dateKey, onClose }) {
-  const { getDayRecord, saveDayRecord, updateDayEvidence } = useApp();
+  const { ownerId, getDayRecord, saveDayRecord, setDayEvidenceIds } = useApp();
   const { showToast } = useToast();
 
   const [draft, setDraft] = useState(() => getDayRecord(dateKey));
   const [viewer, setViewer] = useState(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setDraft(getDayRecord(dateKey));
@@ -32,13 +33,20 @@ export default function DayModal({ dateKey, onClose }) {
 
   function handleEvidenceChange(evidenceIds) {
     update({ evidenceIds });
-    updateDayEvidence(dateKey, evidenceIds);
+    setDayEvidenceIds(dateKey, evidenceIds);
   }
 
-  function handleSave() {
-    saveDayRecord(dateKey, draft);
-    showToast("Registro guardado correctamente");
-    onClose();
+  async function handleSave() {
+    setSaving(true);
+    try {
+      await saveDayRecord(dateKey, draft);
+      showToast("Registro guardado correctamente");
+      onClose();
+    } catch (err) {
+      showToast(err.message || "No se pudo guardar el registro.", "error");
+    } finally {
+      setSaving(false);
+    }
   }
 
   const taskProgress = getTaskProgress(draft);
@@ -52,11 +60,11 @@ export default function DayModal({ dateKey, onClose }) {
         size="lg"
         footer={
           <>
-            <button type="button" className="btn btn-secondary" onClick={onClose}>
+            <button type="button" className="btn btn-secondary" onClick={onClose} disabled={saving}>
               Cancelar
             </button>
-            <button type="button" className="btn btn-primary" onClick={handleSave}>
-              Guardar registro
+            <button type="button" className="btn btn-primary" onClick={handleSave} disabled={saving}>
+              {saving ? "Guardando…" : "Guardar registro"}
             </button>
           </>
         }
@@ -130,6 +138,7 @@ export default function DayModal({ dateKey, onClose }) {
               Adjunta fotografías que demuestren el cumplimiento de tus actividades.
             </p>
             <EvidenceUploader
+              ownerId={ownerId}
               dateKey={dateKey}
               evidenceIds={draft.evidenceIds}
               onChange={handleEvidenceChange}

@@ -1,4 +1,6 @@
-import { CalendarIcon, CanvasIcon, GalleryIcon, HistoryIcon, SettingsIcon } from "./icons";
+import * as api from "../lib/api";
+import { CalendarIcon, CanvasIcon, GalleryIcon, HistoryIcon, LogOutIcon, SettingsIcon, ShareIcon } from "./icons";
+import SaveStatusBadge from "./SaveStatusBadge";
 import "./Nav.css";
 
 const NAV_ITEMS = [
@@ -8,7 +10,7 @@ const NAV_ITEMS = [
   { id: "evidence", label: "Evidencias", icon: GalleryIcon },
 ];
 
-export default function Nav({ view, onNavigate, onOpenSettings }) {
+export default function Nav({ view, onNavigate, onOpenSettings, onOpenShare }) {
   return (
     <>
       <header className="topbar">
@@ -33,14 +35,30 @@ export default function Nav({ view, onNavigate, onOpenSettings }) {
             ))}
           </nav>
 
-          <button
-            type="button"
-            className="topbar__settings"
-            onClick={onOpenSettings}
-            aria-label="Configuración"
-          >
-            <SettingsIcon />
-          </button>
+          <div className="topbar__actions">
+            <SaveStatusBadge />
+            <button type="button" className="btn btn-primary btn-sm topbar__share" onClick={onOpenShare}>
+              <ShareIcon className="icon-sm" />
+              Compartir progreso
+            </button>
+            <button
+              type="button"
+              className="topbar__settings"
+              onClick={onOpenSettings}
+              aria-label="Configuración"
+            >
+              <SettingsIcon />
+            </button>
+            <button
+              type="button"
+              className="topbar__settings"
+              onClick={() => api.signOut()}
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
+            >
+              <LogOutIcon />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -57,6 +75,10 @@ export default function Nav({ view, onNavigate, onOpenSettings }) {
             <span>{label}</span>
           </button>
         ))}
+        <button type="button" className="bottombar__item" onClick={onOpenShare}>
+          <ShareIcon />
+          <span>Compartir</span>
+        </button>
         <button type="button" className="bottombar__item" onClick={onOpenSettings}>
           <SettingsIcon />
           <span>Ajustes</span>

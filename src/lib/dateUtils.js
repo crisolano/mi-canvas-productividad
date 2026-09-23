@@ -108,6 +108,16 @@ export function computeDurationLabel(start, end) {
   return `${h} h ${m} min`;
 }
 
+export function formatDateTime12h(isoString) {
+  if (!isoString) return "";
+  const date = new Date(isoString);
+  const day = date.getDate();
+  const month = MONTH_NAMES[date.getMonth()];
+  const year = date.getFullYear();
+  const hhmm = `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+  return `${day} de ${month} de ${year}, ${formatTime12h(hhmm)}`;
+}
+
 export function daysUntil(targetKey, fromDate = new Date()) {
   const target = fromDateKey(targetKey);
   const from = new Date(fromDate.getFullYear(), fromDate.getMonth(), fromDate.getDate());
