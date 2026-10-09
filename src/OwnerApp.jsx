@@ -15,7 +15,7 @@ import ShareModal from "./components/ShareModal";
 import { useApp } from "./context/AppContext";
 
 export default function OwnerApp() {
-  const { session, authLoading, dataLoading, profile, days } = useApp();
+  const { session, authLoading, dataLoading, profile, days, updateProfile } = useApp();
   const [view, setView] = useState("calendar");
   const [selectedDate, setSelectedDate] = useState(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -54,7 +54,10 @@ export default function OwnerApp() {
               <Calendar days={days} onSelectDay={setSelectedDate} />
               <aside className="calendar-view__sidebar">
                 <ProgressPanel onOpenCanvas={() => setView("canvas")} />
-                <GoalProgress profile={profile} />
+                <GoalProgress
+                  profile={profile}
+                  onChangeTargetDate={(targetDate) => updateProfile({ targetDate })}
+                />
               </aside>
             </div>
           </div>
