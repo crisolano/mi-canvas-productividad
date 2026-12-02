@@ -1,16 +1,34 @@
-# React + Vite
+# Mi Canvas de Productividad Personal
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web para planear el día, cumplir tareas y llevar evidencia del progreso. Cada usuario tiene su propio calendario y puede compartir su avance con otra persona mediante un enlace de solo lectura.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Calendario y tareas diarias**, con prioridades y recordatorios.
+- **Sesiones de enfoque** para trabajar por bloques de tiempo.
+- **Evidencias:** subir fotos de lo cumplido y verlas en una galería.
+- **Progreso e historial:** metas, estadísticas y registro de días anteriores.
+- **Enlace público de progreso** (`/progreso/:token`): muestra el avance en modo lectura sin dar acceso a la cuenta.
+- **Inicio de sesión**, onboarding y panel de configuración.
 
-## React Compiler
+## Cómo está hecho
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 19 + Vite + React Router.
+- **Backend:** Supabase (autenticación, base de datos y archivos). El acceso de cada usuario está protegido con Row Level Security.
+- **API:** función serverless de Vercel (`api/progress.js`) que valida el token del enlace compartido y devuelve solo los datos de lectura. Es el único lugar donde se usa la clave de servicio, que nunca llega al navegador.
 
-## Expanding the Oxlint configuration
+## Puesta en marcha
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+cp .env.example .env.local   # completa las claves de tu proyecto de Supabase
+npm run dev
+```
+
+Variables necesarias (ver `.env.example`):
+
+| Variable | Dónde se usa |
+|---|---|
+| `VITE_SUPABASE_URL` | Frontend y API |
+| `VITE_SUPABASE_ANON_KEY` | Frontend (clave pública, protegida por RLS) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Solo en la función de `api/` |
